@@ -1,0 +1,19 @@
+# Control: adaptive neurons with static synapses on delayed association, 20 to 200 neurons (Discussion).
+name: delayed_association_adaptive
+base:
+  task: {name: delayed_association}
+  network: {n: 100, start: random, stp: null, adaptation: {fraction: 0.5, tau_ms: 1000.0, beta: 0.24}}
+  train: {updates: 3000, batch: 32, lr: 0.003, record_every: 100}
+  eval: {trials: 128, key: [306, 10]}
+grid:
+  size:
+    n20: {network.n: 20}
+    n50: {network.n: 50}
+    n100: {network.n: 100}
+    n200: {network.n: 200}
+  start:
+    random: {network.start: random}
+    matched: {network.start: matched}
+  rule:
+    symmetric_eprop: {rule: symmetric_eprop}
+    eprop: {rule: eprop}

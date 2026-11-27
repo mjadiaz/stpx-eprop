@@ -1,0 +1,17 @@
+[project]
+name = "stpx"
+version = "0.1.0"
+description = "STP-extended e-prop: local learning rules that write memories into short-term synaptic plasticity"
+requires-python = ">=3.10"
+license = {text = "BSD-3-Clause"}
+dependencies = ["jax>=0.4.30", "numpy", "scipy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["stpx", "stpx.rules"]

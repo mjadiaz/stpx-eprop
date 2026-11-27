@@ -1,0 +1,12 @@
+# Control: adaptive neurons with static synapses on delayed XOR (Table II, last column).
+name: delayed_xor_adaptive
+base:
+  task: {name: delayed_xor}
+  network: {n: 100, start: random, stp: null, adaptation: {fraction: 0.5, tau_ms: 1000.0, beta: 0.24}}
+  train: {updates: 10000, batch: 32, lr: 0.003, record_every: 1000}
+  eval: {trials: 512, key: [700, 1]}
+grid:
+  rule:
+    bptt: {rule: bptt}
+    symmetric_eprop: {rule: symmetric_eprop}
+    eprop: {rule: eprop}

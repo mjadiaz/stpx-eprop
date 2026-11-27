@@ -1,0 +1,10 @@
+# Control: adaptive neurons with static synapses on evidence accumulation (Discussion).
+name: evidence_accumulation_adaptive
+base:
+  task: {name: evidence_accumulation}
+  network: {n: 50, start: random, stp: null, adaptation: {fraction: 0.5, tau_ms: 2000.0, beta: 0.12}}
+  train: {updates: 3000, batch: 32, lr: 0.003, record_every: 100}
+  eval: {trials: 512, key: [1, 100]}
+grid:
+  rule:
+    symmetric_eprop: {rule: symmetric_eprop}

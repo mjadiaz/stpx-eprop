@@ -1,0 +1,16 @@
+# Evidence accumulation of Bellec et al. (2020) with facilitating synapses (Section IV-D).
+name: evidence_accumulation
+base:
+  task: {name: evidence_accumulation}
+  network: {n: 50, start: random, stp: {type: [0.025, 100.0, 2000.0]}}
+  train: {updates: 3000, batch: 32, lr: 0.003, record_every: 100}
+  eval: {trials: 512, key: [1, 100]}
+grid:
+  size:
+    n50: {network.n: 50}
+    n100: {network.n: 100}
+    n200: {network.n: 200}
+  rule:
+    bptt: {rule: bptt}
+    eprop: {rule: eprop}
+    stpx_eprop: {rule: stpx_eprop}

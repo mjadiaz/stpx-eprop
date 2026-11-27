@@ -1,0 +1,22 @@
+# Control: e-prop with the presynaptic spike in place of the release in the eligibility trace of the
+# recurrent synapses (Sections IV-A and IV-D, Table I). Delayed association at 50 to 200 neurons and
+# evidence accumulation at 100 neurons, on the networks of network_size and evidence_accumulation.
+name: eprop_spike_trace
+base:
+  task: {name: delayed_association}
+  network: {n: 100, start: random, stp: {type: facilitation}}
+  rule: eprop_spike_trace
+  train: {updates: 3000, batch: 32, lr: 0.003, record_every: 100}
+  eval: {trials: 128, key: [306, 10]}
+grid:
+  network:
+    n50_random: {network.n: 50}
+    n50_matched: {network.n: 50, network.start: matched}
+    n100_random: {network.n: 100}
+    n100_matched: {network.n: 100, network.start: matched}
+    n200_random: {network.n: 200}
+    n200_matched: {network.n: 200, network.start: matched}
+    evidence_n100:
+      task: {name: evidence_accumulation}
+      network.stp: {type: [0.025, 100.0, 2000.0]}
+      eval: {trials: 512, key: [1, 100]}

@@ -1,0 +1,19 @@
+# Delayed XOR, 100 neurons (Fig. 4, Table II).
+name: delayed_xor
+base:
+  task: {name: delayed_xor}
+  network: {n: 100, start: random, stp: {type: facilitation}}
+  train: {updates: 10000, batch: 32, lr: 0.003, record_every: 1000}
+  eval: {trials: 512, key: [700, 1]}
+grid:
+  network:
+    facilitation: {network.stp: {type: facilitation}}
+    facilitation_half: {network.stp: {type: facilitation, fraction: 0.5}}
+    depression: {network.stp: {type: depression}}
+    depression_half: {network.stp: {type: depression, fraction: 0.5}}
+  rule:
+    bptt: {rule: bptt}
+    symmetric_eprop: {rule: symmetric_eprop}
+    eprop: {rule: eprop}
+    stpx_eprop_b_delta: {rule: stpx_eprop_b_delta}
+    stpx_eprop: {rule: stpx_eprop}

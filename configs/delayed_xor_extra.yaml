@@ -1,0 +1,11 @@
+# Delayed XOR, facilitation in every neuron: variants of the rule with the exact b_j (Section IV-C).
+name: delayed_xor_extra
+base:
+  task: {name: delayed_xor}
+  network: {n: 100, start: random, stp: {type: facilitation}}
+  train: {updates: 10000, batch: 32, lr: 0.003, record_every: 1000}
+  eval: {trials: 512, key: [700, 1]}
+grid:
+  rule:
+    stpx_random_exact: {rule: stpx_random_exact}             # B_j delta + exact b_j
+    stpx_eprop_b_delta_b1: {rule: stpx_eprop_b_delta_b1}     # path (b1) added, dashed in Fig. 4b
