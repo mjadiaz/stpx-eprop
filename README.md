@@ -9,6 +9,24 @@ synapses of its neuron, a path that e-prop omits. STPx e-prop adds a forward-run
 for that state and uses only local feedback: one random weight per neuron, its sign in the
 term for the synaptic state, and a fixed gain.
 
+<p align="center">
+  <img src="docs/fig1b_credit_paths.png" width="620" alt="Credit paths of a weight">
+</p>
+
+Credit paths of a weight W<sub>ji</sub> (Fig. 1b). E-prop follows the membrane of neuron j
+(blue), which fades within about 20 ms. A spike of j also changes the state (u, x) of its
+outgoing synapses, which lasts about a second and reaches the target neurons k at recall
+(orange, path (b2)). STPx e-prop carries this state forward as a second eligibility trace.
+
+<p align="center">
+  <img src="docs/fig2c_learning.png" width="620" alt="Learning curves on delayed association">
+</p>
+
+Delayed association, 100 neurons, 10 seeds (Fig. 2c). Top: training accuracy from the random
+and the matched initialization of the input weights. From the matched initialization, e-prop
+remains at chance and STPx e-prop learns as BPTT does. Bottom: the exact feedback weights
+b<sub>j</sub> during training, and the fixed gain that STPx e-prop uses in their place.
+
 ## Install
 
 ```bash
@@ -39,6 +57,7 @@ examples/          a notebook comparing the rules on a 50-neuron network
 tests/             checks of the model and the rules
 data/              runs and results (not in git)
 figures/           output of the plot scripts (not in git)
+docs/              the two figure panels shown in this README
 ```
 
 ## Use
@@ -74,7 +93,7 @@ See `examples/delayed_association_50_neurons.ipynb`.
 ## Reproducing the paper
 
 The trained runs and test accuracies of the paper are on Zenodo,
-[doi:10.5281/zenodo.24501014](https://doi.org/10.5281/zenodo.24501014). Unzip
+[doi:10.5281/zenodo.24604653](https://doi.org/10.5281/zenodo.24604653). Unzip
 `stpx-eprop-data.zip` in the repository root to obtain `data/`; the plot scripts and
 `scripts/paper_numbers.py` then run without retraining. To train from scratch instead:
 
@@ -96,6 +115,7 @@ python plots/fig4_delayed_xor.py
 | `delayed_xor_extra` | Section IV-C: random feedback with the exact b_j, path (b1) added |
 | `evidence_accumulation` | Section IV-D |
 | `eprop_spike_trace` | Sections IV-A and IV-D, Table I: e-prop with the spike in its eligibility trace |
+| `gain_sweep` | Section IV-B: fixed gain of STPx e-prop, γ = 1, 4 and 64 |
 | `delayed_association_adaptive`, `evidence_accumulation_adaptive` | Discussion, adaptive neurons |
 
 A config has a `base` and a `grid`; the runs are the product of the grid axes

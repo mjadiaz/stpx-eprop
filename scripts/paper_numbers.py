@@ -111,6 +111,12 @@ def what_the_rule_requires():
         agree = ((np.sign(b) == np.sign(B)) * np.abs(b)).sum(2) / np.abs(b).sum(2)
         a = agree.mean(0)
         print(f"  {s:8s} start {a[0]:.2f}, update 300 {a[3]:.2f}, from update 300 on {a[3:].min():.2f}-{a[3:].max():.2f}")
+    print("\nFixed gain gamma rho0 of STPx e-prop, against gamma = 16:")
+    for s in STARTS:
+        ref = acc(da, f"{s}_stpx_eprop")
+        print(f"  {s:8s} " + "   ".join(f"gamma {g} {mean('gain_sweep', f'{s}_gain{g}')} "
+                                      f"{paired(acc('gain_sweep', f'{s}_gain{g}'), ref)}" for g in (1, 4, 64))
+              + f"   gamma 16 {ref.mean():.3f}")
 
 
 def delayed_xor():

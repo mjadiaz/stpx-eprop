@@ -1,0 +1,17 @@
+# The fixed gain of STPx e-prop, gamma rho_0, with gamma = 1, 4 and 64 in place of 16 (Section IV-B).
+# Delayed association with facilitating synapses, 100 neurons; gamma = 16 is run stpx_eprop of
+# delayed_association.
+name: gain_sweep
+base:
+  task: {name: delayed_association}
+  network: {n: 100, start: random, stp: {type: facilitation}}
+  train: {updates: 3000, batch: 32, lr: 0.003, record_every: 100}
+  eval: {trials: 128, key: [306, 10]}
+grid:
+  start:
+    random: {network.start: random}
+    matched: {network.start: matched}
+  gain:
+    gain1: {rule: {preset: stpx_eprop, gain: 1.0}}
+    gain4: {rule: {preset: stpx_eprop, gain: 4.0}}
+    gain64: {rule: {preset: stpx_eprop, gain: 64.0}}
